@@ -13,6 +13,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
 
     steps:
       - name: Checkout repository
@@ -64,7 +66,7 @@ jobs:
           retention-days: 30
 
       - name: Build Signed Release APK (if keystore secrets configured)
-        if: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -76,7 +78,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "dist/One3-Player-v${{ steps.ver.outputs.version_name }}-b${{ steps.ver.outputs.version_code }}-release.apk"
 
       - name: Upload Signed Release APK
-        if: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: One3-Player-v${{ steps.ver.outputs.version_name }}-release
