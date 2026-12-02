@@ -50,7 +50,6 @@ fun SettingsScreen(
         Text("One3 Player", color = TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Auto-Updated Version Card
         LiquidGlassCard(modifier = Modifier.fillMaxWidth(), highlightBorder = true) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("App Version (Auto-Updated Every Build)", color = AccentGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -77,7 +76,6 @@ fun SettingsScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Audio & Video Engine Preferences
         LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("Audio Engine Preferences", color = AccentCyan, fontSize = 13.sp, fontWeight = FontWeight.Bold)
@@ -120,10 +118,8 @@ fun SettingsScreen(
                 Text("Supported Formats", color = AccentCyan, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "Video: MP4, MKV, WebM, MOV, AVI, FLV, 3GP, TS, HLS, DASH (HW + SW fallback)
-" +
-                        "Audio: FLAC, WAV, ALAC, MP3, Opus, OGG, M4A, AAC, PCM (44.1 / 48 / 96 / 192 kHz)
-" +
+                    text = "Video: MP4, MKV, WebM, MOV, AVI, FLV, 3GP, TS, HLS, DASH (HW + SW fallback)\n" +
+                        "Audio: FLAC, WAV, ALAC, MP3, Opus, OGG, M4A, AAC, PCM (44.1 / 48 / 96 / 192 kHz)\n" +
                         "Subtitles: Embedded + External SRT, VTT, ASS/SSA",
                     color = TextSecondary,
                     fontSize = 12.sp,
