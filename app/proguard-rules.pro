@@ -1,0 +1,2 @@
+-keep class com.one3.player.** { *; }
+-dontwarn androidx.media3.**
